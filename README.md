@@ -32,6 +32,32 @@ npm run build
 
 The build script writes to `dist/`. You can serve that folder with any static web server, or inspect `dist/index.html` and its companion pages. The project does not require a database or API server.
 
+## Production domain and CMS
+
+The static source above is separate from the live CMS deployment at
+`cnfs-website.pages.dev`. The CMS source is on `feat/cms-phase1-data-layer`.
+
+Cloudflare Workers Builds deploys this repository's `main` branch to the `cnfs`
+Worker. The root `wrangler.jsonc` explicitly selects
+`workers/cnfs-apex/proxy.mjs`, which forwards the public domain to the existing
+Pages deployment, including `/admin/login` and `/api/*`.
+
+The production deploy command is `npx wrangler deploy`, from the repository
+root. Do not add `--assets src`, `--assets dist`, or a static-assets configuration
+to this Worker: static files can take priority over the CMS and freeze public
+pages at build time. Keep the existing domain triggers managed in Cloudflare;
+the configuration deliberately does not declare replacement routes.
+
+The Pages application's database, session secret and uploaded images remain
+managed by that Pages project. Deploying this proxy does not migrate or seed
+the CMS database.
+
+Run the proxy regression checks with:
+
+```bash
+node --test tests/apex-proxy.test.mjs
+```
+
 ## Project structure
 
 ```text
