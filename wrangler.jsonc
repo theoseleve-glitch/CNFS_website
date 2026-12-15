@@ -1,0 +1,12 @@
+{
+  "name": "cnfs",
+  "main": "workers/cnfs-apex/proxy.mjs",
+  "compatibility_date": "2026-09-01",
+  "workers_dev": false,
+  "keep_vars": true,
+  "observability": {
+    "enabled": true
+  }
+  // Keep the existing domain triggers managed in Cloudflare: do not add routes.
+  // This Worker forwards to the CMS on Pages. Do not deploy src/ as assets here.
+}

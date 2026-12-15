@@ -20,6 +20,8 @@ jobs:
           node-version: '20'
       - name: Build site
         run: npm run build
+      - name: Verify apex proxy behavior
+        run: node --test tests/apex-proxy.test.mjs
       - name: Validate expected output
         run: |
           test -s dist/index.html
